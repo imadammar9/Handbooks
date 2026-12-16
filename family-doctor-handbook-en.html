@@ -229,6 +229,14 @@
     .callout.warning { --accent: #a64040; background: #fff5f4; border-color: #f0d5d2; }
     .callout.success { --accent: #32734d; background: #f1f8f3; border-color: #d5e9dc; }
     .callout.open-point { --accent: #805500; background: #fff8d6; border-color: #ecd98a; }
+    .double-entry-wrap { margin: 0 0 22px; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: white; }
+    .double-entry { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 14px; line-height: 1.55; }
+    .double-entry th { padding: 10px 12px; color: white; background: var(--teal); text-align: left; font-size: 12px; letter-spacing: .04em; }
+    .double-entry td { padding: 11px 12px; vertical-align: top; border-top: 1px solid var(--line); }
+    .double-entry td:first-child { width: 34px; color: var(--teal-dark); font-weight: 800; text-align: center; }
+    .double-entry td:nth-child(2) { width: 50%; }
+    .double-entry tbody tr:nth-child(even) td { background: #f8fbfb; }
+    @media print { .double-entry-wrap { overflow: visible; } .double-entry { min-width: 0; } }
     .portal-meta { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 16px; }
     .meta-chip { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; padding: 6px 9px; color: #506169; background: white; border: 1px solid var(--line); border-radius: 8px; font-size: 11px; overflow-wrap: anywhere; }
     .meta-chip strong { color: var(--ink); }
@@ -363,8 +371,8 @@
       <h1>Family Doctor Workflow Handbook</h1>
       <p class="hero-lede">For Family Doctors working remotely or at Tadawa clinics, alongside the Tafileh team.</p>
       <div class="hero-tags">
-        <span class="hero-tag">15 sections</span>
-        <span class="hero-tag">Revised 9 December 2026</span>
+        <span class="hero-tag">16 sections</span>
+        <span class="hero-tag">Revised 16 December 2026</span>
         <span class="hero-tag">Version 1 · October 2026</span>
       </div>
     </div>
@@ -378,23 +386,24 @@
         <input id="chapterSearch" type="search" placeholder="Search for a rule or task…" autocomplete="off">
         <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span>
       </label>
-      <p class="search-count" id="searchCount" aria-live="polite">15 sections</p>
+      <p class="search-count" id="searchCount" aria-live="polite">16 sections</p>
       <nav class="toc" id="toc">
         <a href="#role"><span>01</span>Your role</a>
         <a href="#shifts"><span>02</span>Shifts and communication</a>
         <a href="#routing"><span>03</span>Status and call routing</a>
         <a href="#consultation"><span>04</span>Running a telemedicine consultation</a>
-        <a href="#troubleshooting"><span>05</span>Treat Me Now troubleshooting</a>
-        <a href="#appointments"><span>06</span>Appointments, care plans and orders</a>
-        <a href="#documentation"><span>07</span>Documentation rules on Tadawa</a>
-        <a href="#medications"><span>08</span>Medications, sick leaves and reports</a>
-        <a href="#insurance"><span>09</span>Insurance rules</a>
-        <a href="#referrals"><span>10</span>Gatekeeping and referrals</a>
-        <a href="#psychiatric"><span>11</span>Psychiatric emergencies and suicide risk</a>
-        <a href="#escalation"><span>12</span>Escalation</a>
-        <a href="#reporting"><span>13</span>Reporting</a>
-        <a href="#phones"><span>14</span>Phone numbers</a>
-        <a href="#references"><span>15</span>Reference documents</a>
+        <a href="#consultation-steps"><span>05</span>Consultation step by step and TPA entry</a>
+        <a href="#troubleshooting"><span>06</span>Treat Me Now troubleshooting</a>
+        <a href="#appointments"><span>07</span>Appointments, care plans and orders</a>
+        <a href="#documentation"><span>08</span>Documentation rules on Tadawa</a>
+        <a href="#medications"><span>09</span>Medications, sick leaves and reports</a>
+        <a href="#insurance"><span>10</span>Insurance rules</a>
+        <a href="#referrals"><span>11</span>Gatekeeping and referrals</a>
+        <a href="#psychiatric"><span>12</span>Psychiatric emergencies and suicide risk</a>
+        <a href="#escalation"><span>13</span>Escalation</a>
+        <a href="#reporting"><span>14</span>Reporting</a>
+        <a href="#phones"><span>15</span>Phone numbers</a>
+        <a href="#references"><span>16</span>Reference documents</a>
       </nav>
       <p class="search-empty" id="searchEmpty">No section matches. Try a shorter word.</p>
     </aside>
@@ -424,7 +433,7 @@
 
       <div class="credential-note" role="note">
         <b>Restricted</b>
-        <span>Insurance portal logins and step-by-step portal entry are not in this handbook. They are in a separate restricted document: <a href="https://docs.google.com/document/d/1KGv76GOxYmgfNo-96zjzKN2I6B_k04fhl7U8lVrHW24/edit" target="_blank" rel="noopener noreferrer">Insurance Portals &amp; Credentials – Family Doctors Only</a>.</span>
+        <span>Insurance portal logins are not in this handbook. Step-by-step portal entry is in <a href="#consultation-steps">Section 05</a>. Logins are in a separate restricted document: <a href="https://docs.google.com/document/d/1KGv76GOxYmgfNo-96zjzKN2I6B_k04fhl7U8lVrHW24/edit" target="_blank" rel="noopener noreferrer">Insurance Portals &amp; Credentials – Family Doctors Only</a>.</span>
       </div>
 
       <article class="chapter" id="role" data-number="01" data-group="teal">
@@ -600,7 +609,7 @@
         </div>
         <ol>
           <li>Establish the patient's location and who is with them, and assess immediate safety.</li>
-          <li>Direct the patient to emergency care, make the referral (<a href="#referrals">Section 10</a>) and report in the <strong>#Tafileh Clinic 24/7</strong> group.</li>
+          <li>Direct the patient to emergency care, make the referral (<a href="#referrals">Section 11</a>) and report in the <strong>#Tafileh Clinic 24/7</strong> group.</li>
           <li>Document the recommendation, whether the patient accepted, and any contact with the receiving facility.</li>
         </ol>
         <div class="callout warning">
@@ -609,8 +618,253 @@
         </div>
       </article>
 
-      <article class="chapter" id="troubleshooting" data-number="05" data-group="violet">
-        <p class="chapter-kicker">05 · Calls</p>
+      <article class="chapter" id="consultation-steps" data-number="05" data-group="green">
+        <p class="chapter-kicker">05 · Step by step</p>
+        <h2>A Tadawa consultation step by step, with TPA double entry</h2>
+        <p>Every insured visit is recorded twice. <strong>Tadawa</strong> holds the medical record that the patient and the treating doctors see. The patient's <strong>insurer or TPA portal</strong> (MedNet, MedService, Medexa and the others) holds the claim that gets the visit, medicines and orders approved. Work through the Tadawa steps in order. Wherever the right-hand column has an entry, make the same entry on the patient's portal before you save.</p>
+        <div class="callout open-point">
+          <strong>Before you start: which portal?</strong>
+          <p>Check the insurer on the patient's Tadawa profile and use that portal only. MedService Company and MedService Phosphate are two different portals (Phosphate patients are registered on Tadawa as "Jordan Phosphate Mines Company"). Bar Association is paper only. Logins are in the <a href="https://docs.google.com/document/d/1KGv76GOxYmgfNo-96zjzKN2I6B_k04fhl7U8lVrHW24/edit" target="_blank" rel="noopener noreferrer">restricted credentials document</a>, never in this handbook.</p>
+        </div>
+
+        <h3>Part 1: Tadawa and the TPA portal side by side</h3>
+        <div class="double-entry-wrap">
+          <table class="double-entry">
+            <thead>
+              <tr><th scope="col">#</th><th scope="col">On Tadawa</th><th scope="col">Double entry on the TPA portal</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><strong>Join the call.</strong> Accept the Treat Me Now call, or click "Start consultation" on an appointment. Once the call loads you have: microphone (mute and unmute), camera on and off, end call, <strong>In-call messages</strong> (seen only during the call) and <strong>Participants</strong> (who is in the call).</td>
+                <td><strong>Find the patient.</strong> Open the portal and search from the dashboard (not "Eligibility check") with the card number, or the national ID with the name and birth year. If the patient is not found, try one year earlier or later.</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><strong>Check the right-hand panel.</strong> Consultation details (consultation ID, created by, start time), Patient info ("View full info" for age, phone and ID), Current care plan, Chronic diseases, Active medications, Appointments (completed or cancelled), Tests (pending, completed or cancelled) and Attachments.</td>
+                <td><strong>Check for an open visit.</strong> If the patient had a visit in the last 7 days for the same complaint, edit that form instead of opening a new one. Open a new visit only if you will prescribe, order tests or record an in-clinic procedure (see <a href="#insurance">Section 10</a>, "When a form is used").</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><strong>Tab 1: Reason for the visit.</strong> Read what the secretary wrote about the visit and any note the patient added when booking.</td>
+                <td>Nothing to enter.</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><strong>Tab 2: Check-up.</strong> "Chief complains &amp; HPI" (add the complaints), "Review of system", and "Vitals and Trends" with "+ Add new vital" (height, weight, pulse, temperature, blood pressure, SpO₂, respiratory rate, glucose). On a first visit, the GP at the clinic usually takes and records the vitals.</td>
+                <td><strong>Symptom onset date.</strong> Enter it where the portal asks: "symptom date" (MedNet, GIG, Arab European), "onset duration" (Solidarity), symptom onset date (Newton). MedNet and GIG also need the patient's phone number starting with 0; Newton needs a phone number too.</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><strong>Tab 3: Past, Family and Social History (PFSH).</strong> Fill it in fully on the first visit, then keep it up to date. Past medical history: search by disease name or code, mark it chronic or not, then "Add". Also surgical history, medication history, vaccines ("+ Add vaccine"), allergies ("+ Add Allergy" with type and reaction), family history and social history (smoking, diet, exercise).</td>
+                <td>Tadawa only. Nothing to enter on the portal.</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td><strong>Tab 4: Consultation.</strong> Write the <strong>Public note</strong> (seen by the patient and the treating doctors) and, if needed, the <strong>Private note</strong> (seen only by you). Add the <strong>Diagnosis</strong>: search by disease ID or name, mark it chronic if it is, then "Add". Record <strong>Procedures performed</strong>.</td>
+                <td><strong>Same diagnosis, same procedures.</strong> Enter the same diagnosis (set one as "primary" where the portal asks). Enter each in-clinic procedure with its price from the Jordanian Medical Association fee schedule; a blank price causes rejection. On Medexa, add the doctor examination as a procedure.</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td><strong>Tab 5: Prescription, Medications.</strong> "+ Add Medication" (or pick from favourites). Enter the medication name, route, dose and units, frequency (times per day, week, month or year), SMAT timing, start date and duration (enter 0 if once), or tick <strong>Long-term medication</strong>. Add special instructions. The patient instructions are written automatically. Click "Save".</td>
+                <td><strong>Same medicines.</strong> Enter each drug with its dose, days and number of boxes. If a drug is not in Tadawa's list, write it in the note on Tadawa and prescribe it on the portal only.</td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td><strong>Laboratory and Radiology tests.</strong> "+ Add test", choose the test, add notes for the doctor who will do it, then "Save". Fields marked in red are required; sample type and lab are optional. Always order tests here, or the patient cannot see them.</td>
+                <td><strong>Same orders.</strong> Add each lab, imaging or physiotherapy order in the portal's order section (therapeutic plan, orders or visit plan, depending on the portal). If labs are rejected, use symptoms as the diagnosis or add a justification with the "+" next to the diagnosis.</td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td><strong>Referrals.</strong> "+ Add referral", choose the specialty and the "From" and "To" dates, then "Save". For ER choose "ER / Emergency Medicine". To see the patient again yourself, assign the follow-up to yourself with a time limit (for example 5 days).</td>
+                <td><strong>Referral on the portal.</strong> On MedNet follow the referral steps in <a href="#referrals">Section 11</a>: choose "general" for ER, and use the diagnosis <em>referral of pt w/o examination or treatment</em>. A referral never uses one of the patient's forms. Then post the referral in <strong>#Tafileh Clinic 24/7</strong>.</td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td><strong>Management plan and hospital procedures.</strong> Write what the patient should do, and anything to be done at a hospital.</td>
+                <td>Nothing extra beyond the orders in step 8.</td>
+              </tr>
+              <tr>
+                <td>11</td>
+                <td><strong>Files.</strong> Upload any attachment (up to 5 MB).</td>
+                <td>Newton only: add notes or attachments with "add note / attach files".</td>
+              </tr>
+              <tr>
+                <td>12</td>
+                <td><strong>Save consultation.</strong> Click "Save consultation" and wait for "Consultation completed". If you do not save, you stay Busy and receive no new calls.</td>
+                <td><strong>Send the claim, then check its status.</strong> Use the portal's final button (see Part 2). If the claim is pending or partially approved, call that insurer's approvals line (<a href="#phones">Section 15</a>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Part 2: Entry steps on each TPA portal</h3>
+        <p>Each portal has its own order of screens. Open the one you need. The guides and video tutorials are the insurers' own material in Tadawa's Drive.</p>
+
+        <details class="workflow">
+          <summary>MedNet</summary>
+          <div class="workflow-content">
+            <div class="portal-meta"><span class="meta-chip"><strong>Account</strong> Family Doctor and GP</span><span class="meta-chip"><a href="https://drive.google.com/file/d/1DDBOIkBYRkK1efFahYJAU9AHtnU9bobF/view" target="_blank" rel="noopener noreferrer">Guide</a></span><span class="meta-chip"><a href="https://drive.google.com/file/d/1YT6_PPtXL6dM6Yn3HCZ40bUOzEKeQccZ/view" target="_blank" rel="noopener noreferrer">Video tutorial</a></span></div>
+            <ol>
+              <li>Patient registration: enter the card number and birth year.</li>
+              <li>Enter the phone number, starting with 0.</li>
+              <li>If you are using paper forms, enter the "Physical soap number", then "Proceed".</li>
+              <li>Add the diagnosis and symptom date, then "Add".</li>
+              <li>Clinic procedures, then "Add".</li>
+              <li>Therapeutic plan (lab, radiology, physiotherapy), then "Add".</li>
+              <li>Medication: name, dose, days and boxes, then "Add", then "Submit".</li>
+              <li>Check the dashboard status: pending approval or partially approved means call approvals; fully approved is done.</li>
+            </ol>
+            <div class="callout warning">
+              <strong>Known MedNet problems (raised with MedNet, December 2026)</strong>
+              <p>Specialists sometimes cannot open the referral form after the patient is referred; a form can be deducted at referral; you cannot prescribe on a referred form; and some prefilled forms are locked and cannot be edited. If you meet one of these, post the patient's name, insurance number and the problem in <strong>#Tafileh Clinic 24/7</strong>.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="workflow">
+          <summary>MedService (Company and Phosphate)</summary>
+          <div class="workflow-content">
+            <div class="portal-meta"><span class="meta-chip"><strong>Account</strong> Family Doctor and GP</span><span class="meta-chip"><a href="https://drive.google.com/file/d/13OxLxOFD2VC5pyp-zZGo7yK6z8VT2uie/view" target="_blank" rel="noopener noreferrer">Guide</a></span><span class="meta-chip"><a href="https://drive.google.com/file/d/1JNpVBL3g4nFjd9_nB6lkZmH80oQhbdkb/view" target="_blank" rel="noopener noreferrer">Video: entry</a></span><span class="meta-chip"><a href="https://drive.google.com/file/d/1SfH-Bhb2MZ1TT6K5ZG15l3zDNZOTxHhx/view" target="_blank" rel="noopener noreferrer">Video: edit</a></span></div>
+            <p>Company and Phosphate are separate portals with separate logins. Vague diagnoses (such as "general fatigue") are not accepted, and all procedures must be entered in English.</p>
+            <ol>
+              <li>Enter the Subscriber ID, then "get info", then "Claim Entry".</li>
+              <li>Diagnosis: enter the name or code, then "get", then double-click the diagnosis.</li>
+              <li>Procedures: enter the name or code in English, double-click it, then "OK".</li>
+              <li>Click "Continue" at the top of the screen (or "Submit" if you are finished).</li>
+              <li>Medication, lab or radiology: enter the name, double-click it, enter the dose or notes, then "OK" and "Continue".</li>
+              <li>Medical aid: add physiotherapy sessions or optical lenses, then "OK".</li>
+              <li>Click "Submit" (blue rectangle, top left) to produce the approval report. Review the financial breakdown, then click "Finish".</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="workflow">
+          <summary>Medexa</summary>
+          <div class="workflow-content">
+            <div class="portal-meta"><span class="meta-chip"><strong>Account</strong> Family Doctor</span><span class="meta-chip"><strong>Platform</strong> Medexa Jordan mobile app</span><span class="meta-chip"><a href="https://drive.google.com/file/d/1UMTZ2Npi9ItZIAkqdsa6Y9G32hOqJ8k7/view" target="_blank" rel="noopener noreferrer">Guide</a></span><span class="meta-chip"><a href="https://drive.google.com/file/d/1FxCvbPZ7NazxXYFRrV2u4eqhZ5yXp2uN/view" target="_blank" rel="noopener noreferrer">Video tutorial</a></span></div>
+            <p>Medicines must match the patient's gender and marital status, a prescription cannot exceed 30 days, and the diagnosis must match the doctor's specialty. Follow-ups within 3 days are free; days 4 to 10 are billed at 50%.</p>
+            <ol>
+              <li>Enter the Subscriber ID, NFC or QR code, then "open visit". If you see "Patient not found", search by card number.</li>
+              <li>Click "save/create visit".</li>
+              <li>Enter each diagnosis and click "save" after each one.</li>
+              <li>"claim details", then "select procedure": add the doctor examination and any in-clinic procedures, then "save".</li>
+              <li>"visit plan" for orders outside the clinic. "prescription": enter the drug, dose, boxes and notes, then "save".</li>
+              <li>"procedure/equipment", then "procedure type" (lab or radiology), and add the orders.</li>
+              <li>Click "send", then "send data".</li>
+            </ol>
+            <p>If labs give an error, call Medexa approvals for an approval number, then write the order on paper and stamp it. If the system fails, ask for a manual authorization code and write a stamped paper prescription.</p>
+          </div>
+        </details>
+
+        <details class="workflow">
+          <summary>Solidarity</summary>
+          <div class="workflow-content">
+            <div class="portal-meta"><span class="meta-chip"><strong>Account</strong> GP type</span><span class="meta-chip"><a href="https://drive.google.com/file/d/1uaTCfFroJ_9id63wQRZnDMiqTHMQOmuk/view" target="_blank" rel="noopener noreferrer">Guide</a></span><span class="meta-chip"><a href="https://www.youtube.com/watch?v=7dNv7fScEvc" target="_blank" rel="noopener noreferrer">Video tutorial</a></span></div>
+            <ol>
+              <li>Click "eclaim entry". Enter the insurance card number or national ID, choose the benefit type, then "search".</li>
+              <li>Click "new visit" (or "advanced search" to finish an incomplete earlier visit).</li>
+              <li>Enter the "onset duration"; the date fills in by itself.</li>
+              <li>Enter the diagnosis. If there are several, set one as "primary".</li>
+              <li>In-clinic procedures: go to "procedures", enter the price, click "save", then "request approval".</li>
+              <li>External orders: click "orders".</li>
+              <li>Medicines: quantity, dose, frequency, time, duration and instructions, then "save".</li>
+              <li>Lab test or radiology: enter the test or scan and notes, then "save".</li>
+              <li>Click "confirm order".</li>
+            </ol>
+            <div class="callout warning">
+              <strong>Do not click "Submit" on Solidarity</strong>
+              <p>The system sends the data by itself. Submit locks the form, and you can no longer add medicines after labs. If the portal is down, write the orders in the patient's note so the next shift can enter them.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="workflow">
+          <summary>Newton</summary>
+          <div class="workflow-content">
+            <div class="portal-meta"><span class="meta-chip"><strong>Account</strong> Family Doctor</span><span class="meta-chip"><a href="https://drive.google.com/file/d/1rNdZ_Orrp8BT8qU9QnqoqcE_BDnWmKlr/view" target="_blank" rel="noopener noreferrer">Guide</a></span><span class="meta-chip"><a href="https://drive.google.com/file/d/1jeQyDc54hJF_3CIHyo4YVpKZWA_WsrRL/view" target="_blank" rel="noopener noreferrer">Video tutorial</a></span></div>
+            <ol>
+              <li>"Search for Patient" by national ID, insurance ID or phone. The phone number is required.</li>
+              <li>"Create New Visit" (or "View Visits" for a follow-up within 7 days).</li>
+              <li>"Add Diagnosis": drag and drop or click the diagnosis, set one as "Primary", and choose the symptom onset date.</li>
+              <li>Procedures: check the visit fee status (green approved, grey pending), drag and drop the procedures, then "confirm", then "edit" for details.</li>
+              <li>If an item stays pending too long, call Newton, click the pending item and enter the "offline authorization code" and "offline authorization source".</li>
+              <li>Lab and radiology orders: drag and drop, then "edit" for instructions, reason for study and modifiers, then "confirm".</li>
+              <li>Medicines: enter the drug, duration and schedule; the system works out the total quantity.</li>
+              <li>Physiotherapy: enter the sessions, then "edit" and "confirm".</li>
+              <li>Add notes or files with "add note / attach files".</li>
+              <li>Click "send order", then "close and submit claim" (this locks the form).</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="workflow">
+          <summary>GIG</summary>
+          <div class="workflow-content">
+            <div class="portal-meta"><span class="meta-chip"><strong>Account</strong> GP type</span><span class="meta-chip"><a href="https://drive.google.com/file/d/1uBGf4x6CEWq0jNio0oJwnX41lgZllPgr/view" target="_blank" rel="noopener noreferrer">Guide</a></span><span class="meta-chip"><a href="https://drive.google.com/file/d/1yYvsBIbDxKDLRvQuQtFw4iwmHHuuyqr-/view" target="_blank" rel="noopener noreferrer">Video tutorial</a></span></div>
+            <ol>
+              <li>Patient registration: enter the card number and birth year.</li>
+              <li>Enter the phone number, starting with 0.</li>
+              <li>If you are using paper forms, enter the "Physical soap number", then "Proceed".</li>
+              <li>Add the diagnosis and symptom date, then "Add".</li>
+              <li>Clinic procedures, then "Add".</li>
+              <li>Therapeutic plan (lab, radiology, physiotherapy), then "Add".</li>
+              <li>Medication: name, dose, days and boxes, then "Add", then "Submit".</li>
+              <li>Check the status: pending or partially approved means call approvals.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="workflow">
+          <summary>Omni Care</summary>
+          <div class="workflow-content">
+            <div class="portal-meta"><span class="meta-chip"><strong>Account</strong> GP type</span><span class="meta-chip"><a href="https://drive.google.com/file/d/1E3_fJ6mxdz_w8xFCiqceAmcy4HarTST4/view" target="_blank" rel="noopener noreferrer">Guide</a></span><span class="meta-chip"><a href="https://drive.google.com/file/d/1_skzv6d49ApfGyp1cp6goGHKrfW1NzFS/view" target="_blank" rel="noopener noreferrer">Video tutorial</a></span></div>
+            <ol>
+              <li>Enter the Subscriber ID, then "get info".</li>
+              <li>Go to "Claim Entry".</li>
+              <li>Select the diagnosis (double-click).</li>
+              <li>Select the procedure (double-click, then "OK" and "Continue").</li>
+              <li>Select medication, lab or radiology (double-click, then "OK" and "Continue").</li>
+              <li>Add medical aid if needed.</li>
+              <li>Click "Submit", then "Finish".</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="workflow">
+          <summary>Arab European</summary>
+          <div class="workflow-content">
+            <div class="portal-meta"><span class="meta-chip"><strong>Account</strong> GP type</span><span class="meta-chip"><a href="https://drive.google.com/file/d/18z-UuZwUEEJGy7l4Iwr5Z_rxLNdwFINR/view" target="_blank" rel="noopener noreferrer">Guide</a></span><span class="meta-chip"><a href="https://drive.google.com/file/d/1p8oFBoLchzMraMn4mJ-CVakVrszgdd7P/view" target="_blank" rel="noopener noreferrer">Video tutorial</a></span></div>
+            <ol>
+              <li>Enter the card number and date of birth, or the national ID and date of birth.</li>
+              <li>Click "review phone number" (top right) and enter the patient's phone.</li>
+              <li>Click "start new case". Enter the diagnosis, symptom date and notes, then "submit diagnosis".</li>
+              <li>On the next page add "medication" (type and dose), "laboratory" and "radiology".</li>
+              <li>Click "submit care claim". Use "print" at the top right if you need a copy.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="workflow">
+          <summary>Bar Association (paper only)</summary>
+          <div class="workflow-content">
+            <div class="portal-meta"><span class="meta-chip"><strong>Portal</strong> none, paper claim form</span><span class="meta-chip"><a href="https://drive.google.com/file/d/1k506dWzuDsJo0QK7bpv2NaXcU9j0HPN-/view" target="_blank" rel="noopener noreferrer">Guide</a></span><span class="meta-chip"><a href="https://drive.google.com/file/d/1NdiTXSmYKfO_8oMaQjJlWQcIxx4sxJ7F/view" target="_blank" rel="noopener noreferrer">Claim form sample</a></span></div>
+            <ul>
+              <li>The double entry is the paper claim form: copy the diagnosis, procedures, medicines and orders from Tadawa onto it.</li>
+              <li>If the patient is the main subscriber, write their name in both "Subscriber Name" and "Patient Name".</li>
+              <li>If the patient is a dependant, write the subscriber's name first, then the patient's name.</li>
+            </ul>
+          </div>
+        </details>
+
+        <div class="callout">
+          <strong>Source</strong>
+          <p>Part 1 follows Tadawa's doctor consultation tutorial video. Part 2 follows the insurer portal guides and video tutorials. If a portal screen differs from these steps, tell the team in #IT-Support or #Tafileh Clinic 24/7 so the handbook can be corrected.</p>
+        </div>
+      </article>
+
+      <article class="chapter" id="troubleshooting" data-number="06" data-group="violet">
+        <p class="chapter-kicker">06 · Calls</p>
         <h2>Treat Me Now troubleshooting</h2>
 <div class="info-grid">
           <section class="info-card">
@@ -642,8 +896,8 @@
         </div>
       </article>
 
-      <article class="chapter" id="appointments" data-number="06" data-group="violet">
-        <p class="chapter-kicker">06 · Schedule</p>
+      <article class="chapter" id="appointments" data-number="07" data-group="violet">
+        <p class="chapter-kicker">07 · Schedule</p>
         <h2>Appointments, care plans and orders</h2>
 <ul>
           <li>Today's appointments are on the dashboard; later ones are in the Appointments section. Search a patient's name in Appointments to see previous visits.</li>
@@ -657,8 +911,8 @@
         </div>
       </article>
 
-      <article class="chapter" id="documentation" data-number="07" data-group="green">
-        <p class="chapter-kicker">07 · Records</p>
+      <article class="chapter" id="documentation" data-number="08" data-group="green">
+        <p class="chapter-kicker">08 · Records</p>
         <h2>Documentation rules on Tadawa</h2>
 <div class="info-grid">
           <section class="info-card"><h3>Public notes</h3><p>Visible to the patient and all treating doctors.</p></section>
@@ -667,12 +921,12 @@
         <ul>
           <li>The patient should call from their own (sub-account) profile so the claim and notes are recorded under the right person.</li>
           <li><strong>A parent calls from their own account for a child:</strong> document the consultation under the child, remove diagnoses and medications from the parent's record, and keep the parent's note with a disclaimer that the call was for the child.</li>
-          <li><strong>Drug not in Tadawa's medication list:</strong> write it in the note and prescribe it on the insurer portal. Send missing drug names to the IT team in #IT-Support. Report wrong dosage forms (e.g., tablet listed as liquid) in #IT-Support with a screenshot (<a href="#reporting">Section 13</a>).</li>
+          <li><strong>Drug not in Tadawa's medication list:</strong> write it in the note and prescribe it on the insurer portal. Send missing drug names to the IT team in #IT-Support. Report wrong dosage forms (e.g., tablet listed as liquid) in #IT-Support with a screenshot (<a href="#reporting">Section 14</a>).</li>
         </ul>
       </article>
 
-      <article class="chapter" id="medications" data-number="08" data-group="green">
-        <p class="chapter-kicker">08 · Prescribing</p>
+      <article class="chapter" id="medications" data-number="09" data-group="green">
+        <p class="chapter-kicker">09 · Prescribing</p>
         <h2>Medications, sick leaves and reports</h2>
 <h3>Chronic medications</h3>
         <p>A formal medical report is required for chronic medications, including dose changes or a new chronic medication. The patient submits it to the insurer for coverage approval.</p>
@@ -715,14 +969,14 @@
         </ul>
       </article>
 
-      <article class="chapter" id="insurance" data-number="09" data-group="amber">
-        <p class="chapter-kicker">09 · Insurance</p>
+      <article class="chapter" id="insurance" data-number="10" data-group="amber">
+        <p class="chapter-kicker">10 · Insurance</p>
         <h2>Insurance rules</h2>
 <p class="sub-label">Accepted insurers and TPAs</p>
         <ul class="tag-list">
           <li>MedNet</li><li>Medexa</li><li>Newton</li><li>MedService – Company</li><li>MedService – Phosphate</li><li>Omni Care</li><li>Solidarity</li><li>GIG</li><li>Arab European</li><li>Bar Association</li>
         </ul>
-        <p>MedService Company and MedService Phosphate are different insurers. Logins and portal steps: see the <a href="https://docs.google.com/document/d/1KGv76GOxYmgfNo-96zjzKN2I6B_k04fhl7U8lVrHW24/edit" target="_blank" rel="noopener noreferrer">restricted credentials document</a>.</p>
+        <p>MedService Company and MedService Phosphate are different insurers. Portal entry steps: <a href="#consultation-steps">Section 05</a>. Logins: see the <a href="https://docs.google.com/document/d/1KGv76GOxYmgfNo-96zjzKN2I6B_k04fhl7U8lVrHW24/edit" target="_blank" rel="noopener noreferrer">restricted credentials document</a>.</p>
 
         <h3>Pricing</h3>
         <ul>
@@ -762,8 +1016,8 @@
         </div>
       </article>
 
-      <article class="chapter" id="referrals" data-number="10" data-group="amber">
-        <p class="chapter-kicker">10 · Referrals</p>
+      <article class="chapter" id="referrals" data-number="11" data-group="amber">
+        <p class="chapter-kicker">11 · Referrals</p>
         <h2>Gatekeeping and referrals</h2>
 <div class="callout">
           <strong>Tamweelcom</strong>
@@ -821,8 +1075,8 @@
         <p>MedNet does not cover CT or MRI at government or military hospitals in Tafileh, and there are no other CT/MRI centres there. In emergencies the public hospital receives the patient, who signs a financial waiver. Otherwise refer to MedNet-approved imaging centres in Karak (ask in the <strong>#Tafileh Clinic 24/7</strong> group for the current list).</p>
       </article>
 
-      <article class="chapter" id="psychiatric" data-number="11" data-group="rose">
-        <p class="chapter-kicker">11 · Safety</p>
+      <article class="chapter" id="psychiatric" data-number="12" data-group="rose">
+        <p class="chapter-kicker">12 · Safety</p>
         <h2>Psychiatric emergencies and suicide risk</h2>
 <p>Follow the <a href="https://docs.google.com/document/d/1AvCENNEc172oMpsQ3PbRUv6emGKrrjTFv85Nit3CV2o/edit" target="_blank" rel="noopener noreferrer">internal protocol</a>. It applies to any patient with suicidal thoughts, intent or a recent attempt; acute psychosis endangering self or others; severe agitation or aggression; or any acute disturbance that stops them deciding safely.</p>
         <div class="callout warning">
@@ -838,8 +1092,8 @@
         <p><strong>Document:</strong> times, complaint, findings, risk assessment, mental state, decision and reasons, people contacted, ambulance call time, departure time, receiving facility, and any refusal with the patient's capacity and the steps you took.</p>
       </article>
 
-      <article class="chapter" id="escalation" data-number="12" data-group="green">
-        <p class="chapter-kicker">12 · Follow-up</p>
+      <article class="chapter" id="escalation" data-number="13" data-group="green">
+        <p class="chapter-kicker">13 · Follow-up</p>
         <h2>Escalation</h2>
 <ul>
           <li>After an emergency referral, the secretary calls the patient about an hour later and posts an update in the <strong>#Tafileh Clinic 24/7</strong> group.</li>
@@ -847,8 +1101,8 @@
         </ul>
       </article>
 
-      <article class="chapter" id="reporting" data-number="13" data-group="amber">
-        <p class="chapter-kicker">13 · Reporting</p>
+      <article class="chapter" id="reporting" data-number="14" data-group="amber">
+        <p class="chapter-kicker">14 · Reporting</p>
         <h2>Reporting</h2>
 <div class="callout open-point">
           <strong>All reporting is on Zoho Cliq</strong>
@@ -885,8 +1139,8 @@
         </div>
       </article>
 
-      <article class="chapter" id="phones" data-number="14" data-group="teal">
-        <p class="chapter-kicker">14 · Contacts</p>
+      <article class="chapter" id="phones" data-number="15" data-group="teal">
+        <p class="chapter-kicker">15 · Contacts</p>
         <h2>Phone numbers</h2>
 <h3>Tadawa</h3>
         <div class="reference-list">
@@ -908,8 +1162,8 @@
         </div>
       </article>
 
-      <article class="chapter" id="references" data-number="15" data-group="teal">
-        <p class="chapter-kicker">15 · References</p>
+      <article class="chapter" id="references" data-number="16" data-group="teal">
+        <p class="chapter-kicker">16 · References</p>
         <h2>Reference documents</h2>
 <ul class="link-chips">
           <li><a href="https://docs.google.com/document/d/1vfk7wv086Ctd1u6TRq80M52nNTWU3hg4DwADnC7UqKc/edit" target="_blank" rel="noopener noreferrer">Tadawa Telemedicine Doctor Handbook</a></li>
@@ -926,7 +1180,7 @@
 
   <footer class="footer">
     <strong>Tadawa · Family Doctor Workflow Handbook</strong>
-    <p>Revised 9 December 2026. Check rules and contacts against current internal instructions.</p>
+    <p>Revised 16 December 2026. Check rules and contacts against current internal instructions.</p>
   </footer>
 
   <script>

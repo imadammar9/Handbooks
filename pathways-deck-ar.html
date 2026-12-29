@@ -163,6 +163,7 @@ body.all .cell{position:relative;width:912px;height:513px;overflow:hidden;border
 body.all .cell .slide{visibility:visible;inset:auto;top:0;right:0;width:1920px;height:1080px;transform:scale(.475);transform-origin:100% 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{@page{size:1920px 1080px;margin:0}html,body{height:auto}body{overflow:visible;background:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ctrl,#rot,.dr,.scrim{display:none!important}.vp{position:static}.stage{position:static!important;transform:none!important;height:auto!important;overflow:visible;border-radius:0}.slide{position:relative!important;inset:auto!important;width:1920px;height:1080px;visibility:visible!important;break-after:page;transform:none!important}}
+body:has(.scrim.open) .ctrl{visibility:hidden}
 
 </style>
 </head>

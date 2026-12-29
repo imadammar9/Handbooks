@@ -62,6 +62,12 @@ svg.ic{width:1em;height:1em;fill:currentColor;flex:none;display:block}
 .cs .lab{background:var(--brand-50);color:var(--brand-deep);width:240px}
 .st{position:absolute;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px 12px;font-size:27px;font-weight:600;line-height:1.28;border:3px solid transparent;transition:opacity .35s,transform .45s var(--ease),box-shadow .35s;box-shadow:0 3px 10px rgba(17,94,109,.12)}
 .st .ic{font-size:50px}
+.st.tall .ic{font-size:64px}
+.st .tx{display:flex;flex-direction:column;gap:4px;align-items:center}
+.st.flat{flex-direction:row;gap:14px;padding:8px 18px;justify-content:flex-start;text-align:right}
+.st.flat .tx{align-items:flex-start}
+.st.flat .ic{font-size:52px}
+.rD{background:linear-gradient(180deg,var(--G),var(--F) 85%);color:#fff}
 .st.rP{border-color:var(--Pb)}.st.rA{border-color:var(--Ab)}.st.rS{border-color:var(--Sb)}
 .st.red{border-color:var(--danger);box-shadow:0 0 0 4px var(--danger-bg)}
 .st .n{position:absolute;top:-17px;right:-13px;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--brand-deep);border:3px solid var(--brand);display:grid;place-items:center;font-size:21px;font-weight:700}
@@ -96,7 +102,7 @@ svg.wires path{fill:none;stroke:var(--brand-400);stroke-width:5;stroke-linecap:r
 .mg button{display:flex;gap:12px;align-items:center;font-size:24px;line-height:1.3;padding:7px 12px;border-radius:14px;background:var(--brand-50)}
 .mg button:hover{background:var(--brand-100)}
 .mg button.red{background:var(--danger-bg);color:#8d2b25}
-.mg button bdi{font-weight:700;color:var(--brand);min-width:30px}
+.mg button>bdi{font-weight:700;color:var(--brand);min-width:30px}
 /* two words */
 .tw .bc h3{font-size:44px;color:var(--ink-600)}
 .tw .w{font-size:74px;font-weight:700;color:#fff;background:var(--gradient);border-radius:28px;padding:26px 46px;line-height:1.25}
@@ -216,9 +222,9 @@ var PATHS=[
   {r:0,c:1,i:'squares-four',t:'افتح لوحة التحكم',say:'السكرتارية تتأكد من مواعيد الطبابة عن بعد والمكالمات الفائتة، وتتصرف بشأنها.'},
   {r:0,c:2,i:'chats-circle',t:'اقرأ رسائل آخر 24 ساعة',say:'السكرتارية تراجع مجموعة #Tafileh Clinic 24/7 لتعرف الحالات والمشاكل وما يحتاج متابعة.'},
   {r:0,c:3,i:'phone-call',t:'تابع المرضى المحوّلين',say:'السكرتارية تتصل بمن تم تحويلهم: الطوارئ بعد ساعة، والاختصاص في اليوم التالي.'},
-  {r:1,sp:2,c:1,o:'F',i:'presentation-chart',t:'التقرير الصباحي للأطباء',b:'8:45 صباحاً',say:'الأطباء يجتمعون يومياً قرابة 8:45 صباحاً على Zoho Meeting داخل Zoho Cliq. السكرتارية لا تحضره.'},
+  {r:1,sp:2,c:1,o:'F',os:'GF',cl:'D',who:'الأطباء',i:'presentation-chart',t:'التقرير الصباحي للأطباء',b:'8:45 صباحاً',say:'الأطباء يجتمعون يومياً قرابة 8:45 صباحاً على Zoho Meeting داخل Zoho Cliq. السكرتارية لا تحضره.'},
   {r:2,c:2,i:'toggle-right',t:'تأكد من حالتك: Available',say:'طبيب الأسرة يفتح تداوىٰ في صفحة واحدة فقط، ويتأكد من حالته في أعلى الشاشة.'},
-  {r:1,sp:2,c:4,o:'A',i:'arrows-left-right',t:'تبديل أو غياب؟ أعلنه',say:'أي تبديل أو غياب أو تغيير في الساعات يُعلن في #Tafileh Clinic 24/7 مع الإشارة للسكرتير.'},
+  {r:1,sp:2,c:4,o:'F',os:'GF',cl:'D',who:'الأطباء',i:'arrows-left-right',t:'تبديل أو غياب؟ أعلنه',say:'أي تبديل أو غياب أو تغيير في الساعات يُعلن في #Tafileh Clinic 24/7 مع الإشارة للسكرتير.'},
   {r:0,c:4,i:'calendar-check',t:'عدّل الساعات على النظام',say:'السكرتير يعدّل ساعات الطبيب على النظام، لأن المواعيد تُحجز حسب الطبيب الظاهر على الجدول.'}
  ],e:[[0,1],[1,2],[2,3],[0,4],[4,5],[6,7]],
  det:{
@@ -318,7 +324,7 @@ var PATHS=[
 {g:2,t:'مكالمة Treat Me Now',k:'لم تضغط Save consultation؟ ستبقى Busy ولن تصلك مكالمات جديدة.',
  rows:['P','S','F'],
  st:[
-  {r:0,c:0,i:'device-mobile',t:'يضغط Treat Me Now',say:'المريض يضغط Treat Me Now في التطبيق، ومن الأفضل من حسابه هو.'},
+  {r:0,c:0,i:'device-mobile',t:'يضغط\nTreat Me Now',say:'المريض يضغط Treat Me Now في التطبيق، ومن الأفضل من حسابه هو.'},
   {r:0,c:1,i:'arrows-split',t:'تداوىٰ يوصله بطبيب متاح',say:'المريض لا يختار الطبيب. النظام يحوّل المكالمة إلى طبيب أسرة متاح.'},
   {r:2,c:2,i:'phone-incoming',t:'يرد على المكالمة',say:'طبيب الأسرة حالته Available ويرد. إذا لم يرد، لا تنتقل المكالمة إلى غيره، وعلى المريض أن يتصل مرة أخرى.'},
   {r:2,c:3,i:'video-camera',t:'يقدّم الاستشارة',say:'يسأل، يلاحظ، يقيّم، يقرر، يشرح، ثم يوثّق.'},
@@ -522,12 +528,12 @@ var PATHS=[
  rows:['S','G','F'],
  st:[
   {r:0,c:0,i:'megaphone',t:'أبلغ الطبيب المناوب',red:1,say:'السكرتارية أو التمريض يبلغ الطبيب فوراً.'},
-  {r:0,sp:2,c:1,o:'S',i:'hand-heart',t:'ابقَ معه، مكان آمن، أزِل الأدوات الخطرة',red:1,say:'التمريض والطبيب العام معاً: المريض لا يبقى وحده، ويُنقل بهدوء إلى مكان آمن.'},
+  {r:0,sp:2,c:1,o:'S',os:'SG',cl:'A',who:'التمريض والطبيب العام',i:'hand-heart',t:'ابقَ معه، مكان آمن، أزِل الأدوات الخطرة',red:1,say:'التمريض والطبيب العام معاً: المريض لا يبقى وحده، ويُنقل بهدوء إلى مكان آمن.'},
   {r:1,c:2,i:'heartbeat',t:'قيّم الحالة والخطر',say:'العلامات الحيوية والوعي، استبعاد الأسباب الطبية، ثم خطر الانتحار: أفكار، خطة، وسيلة، نية.'},
   {r:1,c:3,i:'phone-call',t:'أبلغ طبيب الأسرة فوراً',say:'الطبيب العام يعمل مع طبيب الأسرة. في الخطورة المرتفعة يطلب الإسعاف ويحوّل فوراً.'},
   {r:2,c:4,i:'signpost',t:'يقرر حسب الخطورة',say:'طبيب الأسرة يقرر: طوارئ، أو عيادة نفسية عاجلة، أو خطة أمان ومتابعة.'},
   {r:0,c:4,i:'ambulance',t:'سهّل استدعاء الإسعاف',say:'الاستقبال يساعد في استدعاء الإسعاف أو الدفاع المدني، ويتواصل مع الأهل عندما يطلب الطبيب.'},
-  {r:1,sp:2,c:5,o:'F',i:'note-pencil',t:'الطبيب يوثّق كل شيء',say:'الأوقات، التقييم، القرار وأسبابه، من تم التواصل معهم، والجهة المستلمة. ثم نموذج الإبلاغ.'}
+  {r:1,sp:2,c:5,o:'F',os:'GF',cl:'D',who:'الأطباء',i:'note-pencil',t:'الطبيب يوثّق كل شيء',say:'الأوقات، التقييم، القرار وأسبابه، من تم التواصل معهم، والجهة المستلمة. ثم نموذج الإبلاغ.'}
  ],e:[[0,1],[1,2],[2,3],[3,4],[3,5],[4,6]],
  det:{
   A:['يُطبّق على: أفكار أو رغبة أو محاولة انتحار أو إيذاء نفس، ذهان أو هلاوس أو أوهام خطيرة، هياج شديد أو عدوانية، وأي اضطراب حاد يمنع المريض من قرار سليم.','الحالة النفسية الطارئة تُبلَّغ على Zoho Cliq ثم في نموذج الإبلاغ أيضاً.'],
@@ -678,7 +684,7 @@ var PATHS=[
   {r:3,c:2,i:'stethoscope',t:'يكمل الاستشارة',say:'طبيب الأسرة يرى المريض على Zoho Cliq.'},
   {r:0,c:3,i:'smiley',t:'يحصل على علاجه',say:'المريض لم ينتظر.'},
   {r:1,c:3,i:'phone',t:'راقب هاتف المركز',say:'خاصة للحالات الطارئة.'},
-  {r:2,sp:2,c:4,o:'F',i:'note-pencil',t:'سجّلوا الزيارة بعد عودته',say:'الأطباء يسجّلون الزيارة على تداوىٰ عندما يعود للعمل.'}
+  {r:2,sp:2,c:4,o:'F',os:'GF',cl:'D',who:'الأطباء',i:'note-pencil',t:'سجّلوا الزيارة بعد عودته',say:'الأطباء يسجّلون الزيارة على تداوىٰ عندما يعود للعمل.'}
  ],e:[[0,1],[0,2],[2,3],[3,4],[1,5],[3,6]],
  det:{F:['المرضى على Zoho Cliq، وتُسجَّل الزيارات على تداوىٰ بعد عودته. بلّغ في #IT-Support مع صورة شاشة.'],
   G:['لا تؤخر المرضى. راقب هاتف المركز للحالات الطارئة.'],
@@ -710,7 +716,7 @@ var PATHS=[
   {r:0,c:0,i:'smiley-angry',t:'غاضب أو لديه شكوى',say:'المتصل منزعج أو لديه مشكلة.'},
   {r:1,c:1,i:'ear',t:'استمع دون مقاطعة',say:'"أتفهم أن الأمر محبط وأنا هنا لمساعدتك."'},
   {r:1,c:2,i:'identification-card',t:'تحقق من الهوية',say:'دائماً، قبل الحديث عن أي موعد أو سجل أو فاتورة.'},
-  {r:1,sp:2,c:3,o:'S',i:'notebook',t:'سجل مشاكل المرضى',say:'السكرتارية مع الطبيب العام: الاسم، رقم المريض، الهاتف، المشكلة، التاريخ، وهل حُلّت وكيف.'},
+  {r:1,sp:2,c:3,o:'S',os:'SG',cl:'A',who:'السكرتارية والطبيب العام',i:'notebook',t:'سجل مشاكل المرضى',say:'السكرتارية مع الطبيب العام: الاسم، رقم المريض، الهاتف، المشكلة، التاريخ، وهل حُلّت وكيف.'},
   {r:1,c:4,i:'arrow-fat-lines-up',t:'حرجة؟ صعّدها للإدارة',say:'القضايا الحرجة أو المتعلقة بالشركات الشريكة تُرفع لعماد عبر Zoho Cliq.'},
   {r:0,c:5,i:'smiley',t:'يعرف ماذا سيحدث',say:'المريض يعرف الخطوة التالية.'}
  ],
@@ -741,10 +747,13 @@ var PHONES={
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var ALL=location.hash==='#all';
 /* keep Latin words, names and codes left-to-right inside Arabic text */
-function T(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(\d+(?:\.\d+)? \/ \d+)|([#\[@]?[A-Za-z](?:[A-Za-z0-9 .,\/&@+'\-\[\]_₂]*[A-Za-z0-9\]+₂])?(?: 24\/7)?)/g,'<bdi dir="ltr">$&</bdi>')}
+function T(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(\d+(?:\.\d+)? \/ \d+)|([#\[@]?[A-Za-z](?:[A-Za-z0-9 .,\/&@+'\-\[\]_₂]*[A-Za-z0-9\]+₂])?(?: 24\/7)?)/g,'<bdi dir="ltr">$&</bdi>').replace(/\n/g,'<br>')}
 function I(n,c){return '<svg class="ic '+(c||'')+'" viewBox="0 0 256 256" aria-hidden="true"><use href="#i-'+n+'"/></svg>'}
-function foot(n){return '<div class="foot"><img src="'+LOGO+'" alt="Tadawa"><bdi>'+n+'</bdi></div>'}
+function foot(n){return '<div class="foot"><img src="'+LOGO+'" alt="Tadawa"><span>'+n+'</span></div>'}
 function head(ic,g,t,red,det){return '<div class="hd'+(red?' red':'')+'"><span class="no">'+I(ic)+'</span><div class="tt"><div class="g">'+T(g)+'</div><h2>'+T(t)+'</h2></div>'+(det?'<button class="dbtn" data-det>'+I('book-open-text')+'التفاصيل</button>':'')+'</div>'}
+/* a step may belong to two roles: os lists them, who names them */
+function has(s,r){return s.o==='A'||(s.os||s.o).indexOf(r)>=0}
+function who(s){return s.who||ROLES[s.o].n}
 var slides=[],stage=$('#stage');
 function add(html,o){o=o||{};var s=document.createElement('section');s.className='slide '+(o.c||'');s.innerHTML=html;s.setAttribute('aria-label',o.t||'');s._o=o;slides.push(s);
   if(ALL){var c=document.createElement('div');c.className='cell';c.appendChild(s);stage.appendChild(c)}else stage.appendChild(s);return s}
@@ -788,7 +797,7 @@ PATHS.forEach(function(p,pi){
   var key='<div class="strip key'+(p.red?' red':'')+'" data-key>'+I('lightbulb')+'<span class="x">'+T(p.k)+'</span></div>';
   function card(s,x,y,w,hh,n,pill){
     s._x=x;s._y=y;s._w=w;s._h=hh;steps.push(s);
-    return '<button class="st r'+s.o+(s.red?' red':'')+'" data-s="'+(steps.length-1)+'" data-o="'+s.o+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+hh+'px"><span class="n">'+n+'</span>'+(s.b?'<span class="bdg">'+T(s.b)+'</span>':'')+I(s.i)+(pill?'<span class="role">'+ROLES[s.o].n+'</span>':'')+'<span>'+T(s.t)+'</span></button>'}
+    return '<button class="st r'+(s.cl||s.o)+(s.red?' red':'')+(hh<120?' flat':'')+(hh>165&&w>185?' tall':'')+'" data-s="'+(steps.length-1)+'" data-o="'+s.o+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+hh+'px"><span class="n">'+n+'</span>'+(s.b?'<span class="bdg">'+T(s.b)+'</span>':'')+I(s.i)+'<span class="tx">'+(pill?'<span class="role">'+who(s)+'</span>':'')+'<span>'+T(s.t)+'</span></span></button>'}
   /* elbow line between two cards, right to left */
   function wire(a,b,i,j){
     var d,ax=a._x,ay=a._y+a._h/2,bx=b._x+b._w,by=b._y+b._h/2,r=16;
@@ -818,7 +827,7 @@ PATHS.forEach(function(p,pi){
     p.st.forEach(function(s,k){s.o=s.o||p.rows[s.r];var sp=s.sp||1,y=t2+s.r*(rh2+g2),H=sp*rh2+(sp-1)*g2,ch=sp>1?H-40:Math.min(rh2-26,190);cards+=card(s,xr2-(s.c+1)*cw2-s.c*cg2,y+(H-ch)/2+3,cw2,ch,k+1)});
     (p.e||p.st.slice(1).map(function(_,k){return [k,k+1]})).forEach(function(e){wire(steps[e[0]],steps[e[1]],e[0],e[1])});
   }
-  add(h+lanes+'<svg class="wires" viewBox="0 0 1920 1080" aria-hidden="true">'+wires+'</svg>'+cards+key+foot(pi+1+' / '+PATHS.length),{t:p.t,p:p,steps:steps});
+  add(h+lanes+'<svg class="wires" viewBox="0 0 1920 1080" aria-hidden="true">'+wires+'</svg>'+cards+key+foot('مسار '+(pi+1)+' من '+PATHS.length),{t:p.t,p:p,steps:steps});
 });
 
 /* questions: who does it? */
@@ -834,7 +843,7 @@ add('<div style="position:absolute;top:96px;right:120px;left:120px"><img src="'+
  [['F','بالإنجليزية'],['G','بالعربية'],['S','بالعربية']].map(function(b){return '<a class="bc r'+b[0]+'" style="text-decoration:none;border:4px solid #fff" href="'+BOOKS[b[0]].h+'" target="_blank" rel="noopener">'+I(ROLES[b[0]].i,'big')+'<h3>'+BOOKS[b[0]].n+'</h3><p>'+b[1]+'</p></a>'}).join('')+'</div>',{c:'brand cv',t:'الأدلة'});
 
 /* shrink text that does not fit its card */
-function fit(root){$$('.st',root).forEach(function(b){var f=27;while(f>19&&(b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1)){f--;b.style.fontSize=f+'px';if(f<25)b.querySelector('.ic').style.fontSize='40px'}});
+function fit(root){$$('.st',root).forEach(function(b){var f=27;while(f>19&&(b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1)){f--;b.style.fontSize=f+'px';if(f<25&&!b.classList.contains('flat'))b.querySelector('.ic').style.fontSize='40px'}});
   $$('.hd h2',root).forEach(function(b){var f=52;while(f>34&&b.scrollWidth>b.clientWidth+1){f-=2;b.style.fontSize=f+'px'}})}
 function fitAll(){slides.forEach(fit)}
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fitAll);
@@ -853,13 +862,13 @@ function closeDet(){if(!dr.classList.contains('open'))return false;dr.classList.
 var cur=0,step=-1,role=null;
 function paint(){
   var s=slides[cur],o=s._o,k=$('[data-key]',s);if(!o.p)return;
-  $$('.st',s).forEach(function(b,i){b.classList.toggle('cur',i===step);b.classList.toggle('dim',step>=0?i>step:!!role&&b.dataset.o!==role&&b.dataset.o!=='A')});
+  $$('.st',s).forEach(function(b,i){b.classList.toggle('cur',i===step);b.classList.toggle('dim',step>=0?i>step:!!role&&!has(o.steps[i],role))});
   $$('.lane',s).forEach(function(l){l.classList.toggle('dim',step<0&&!!role&&!!l.dataset.lane&&l.dataset.lane!==role)});
   $$('svg.wires path',s).forEach(function(w){w.classList.toggle('dim',step>=0?+w.dataset.b>step:!!role)});
-  if(step>=0){var t=o.steps[step];k.className='strip';k.innerHTML='<b class="who r'+t.o+'"'+(t.o==='P'?' style="border:2px solid var(--Pb)"':'')+'>'+ROLES[t.o].n+'</b><span class="x">'+T(t.say)+'</span>'}
+  if(step>=0){var t=o.steps[step];k.className='strip';k.innerHTML='<b class="who r'+(t.cl||t.o)+'"'+(t.o==='P'?' style="border:2px solid var(--Pb)"':'')+'>'+who(t)+'</b><span class="x">'+T(t.say)+'</span>'}
   else{k.className='strip key'+(o.p.red?' red':'');k.innerHTML=I('lightbulb')+'<span class="x">'+T(o.p.k)+'</span>'}
   live()}
-function live(){var o=slides[cur]._o;$('#live').textContent=step>=0?ROLES[o.steps[step].o].n+': '+o.steps[step].t:(o.t||'')}
+function live(){var o=slides[cur]._o;$('#live').textContent=step>=0?who(o.steps[step])+': '+o.steps[step].t:(o.t||'')}
 function show(n,st){n=Math.max(0,Math.min(slides.length-1,n));closeDet();slides[cur].classList.remove('on');cur=n;role=null;slides[cur].classList.add('on');
   step=st==null?-1:st;paint();live();$('#ct').textContent=(cur+1)+' / '+slides.length;try{history.replaceState(null,'','#'+(cur+1))}catch(e){}}
 function next(){var o=slides[cur]._o;if(o.steps&&o.steps.length&&step<o.steps.length-1){step++;role=null;paint()}else if(cur<slides.length-1)show(cur+1)}

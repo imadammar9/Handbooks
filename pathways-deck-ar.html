@@ -83,7 +83,7 @@ svg.wires path{fill:none;stroke:var(--brand-400);stroke-width:5;stroke-linecap:r
 .bc .ic.big{font-size:120px}
 .bc h3{font-size:42px;font-weight:700;line-height:1.3}
 .bc p{font-size:30px;line-height:1.55}
-.bc.rS,.bc.rG,.bc.rF{border-color:transparent}
+.bc.rS{background:var(--S);border-color:var(--Sb)}.bc.rG{background:var(--G);border-color:var(--G)}.bc.rF{background:var(--F);border-color:var(--F)}.bc.rP{border-color:var(--Pb)}
 .row{flex-direction:row;text-align:right;justify-content:flex-start;gap:30px}
 .row .ic.big{font-size:88px;color:var(--brand)}
 .row h3{font-size:36px}.row p{font-size:27px;color:var(--ink-600);margin-top:4px}
@@ -152,8 +152,8 @@ body.all{overflow:auto}
 body.all .ctrl,body.all #rot{display:none}
 body.all .vp{position:static;overflow:visible}
 body.all .stage{position:static;width:auto;height:auto;transform:none!important;background:none;border-radius:0;display:flex;flex-wrap:wrap;gap:12px;padding:12px;direction:rtl;overflow:visible}
-body.all .cell{position:relative;width:936px;height:526px;overflow:hidden;border-radius:6px}
-body.all .cell .slide{visibility:visible;inset:auto;top:0;right:0;width:1920px;height:1080px;transform:scale(.4875);transform-origin:100% 0}
+body.all .cell{position:relative;width:912px;height:513px;overflow:hidden;border-radius:6px}
+body.all .cell .slide{visibility:visible;inset:auto;top:0;right:0;width:1920px;height:1080px;transform:scale(.475);transform-origin:100% 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{@page{size:1920px 1080px;margin:0}html,body{height:auto}body{overflow:visible;background:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ctrl,#rot,.dr,.scrim{display:none!important}.vp{position:static}.stage{position:static!important;transform:none!important;height:auto!important;overflow:visible;border-radius:0}.slide{position:relative!important;inset:auto!important;width:1920px;height:1080px;visibility:visible!important;break-after:page;transform:none!important}}
 
@@ -751,8 +751,8 @@ function add(html,o){o=o||{};var s=document.createElement('section');s.className
 
 /* 1 cover: the Tadawa pulse joins the four roles */
 (function(){
-  var y=800,X=[1610,1190,770,350],R=['P','S','G','F'],px=1400;
-  var d='M1960 '+y+' H'+(px+60)+' L'+px+' '+(y-130)+' L'+(px-70)+' '+(y+50)+' L'+(px-100)+' '+y+' H-40';
+  var y=800,X=[1610,1190,770,350],R=['P','S','G','F'],px=1392;
+  var d='M-40 '+y+' H'+(px-60)+' L'+px+' '+(y-130)+' L'+(px+62)+' '+(y+46)+' L'+(px+84)+' '+y+' H1960';
   add('<svg class="wires" viewBox="0 0 1920 1080" aria-hidden="true"><path d="'+d+'" style="stroke:rgba(255,255,255,.55);stroke-width:14"/></svg><div style="position:absolute;top:84px;right:120px;left:120px"><img src="'+LOGOW+'" alt="تداوىٰ" style="height:150px"><h1 style="margin-top:54px">من يفعل ماذا؟</h1><p>مسارات العمل في تداوىٰ، خطوة بخطوة، ودور كل واحد منّا</p></div>'+
   X.map(function(x,i){return '<span class="av r'+R[i]+'" style="left:'+x+'px;top:'+y+'px">'+I(ROLES[R[i]].i)+'</span><span class="avn" style="left:'+x+'px;top:'+(y+112)+'px">'+ROLES[R[i]].n+'</span>'}).join(''),{c:'brand cv',t:'الغلاف'});
 })();
